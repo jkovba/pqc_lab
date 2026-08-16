@@ -1,114 +1,59 @@
-# PQC Migration Lab — Quantum-Safe the Application
+# PQC Migration Lab
 
-A free, local, graduate-level laboratory for an Introduction to Quantum Computing course.
+## Quantum-Safe Cryptography Migration
 
-Students analyze a deliberately vulnerable Python web application, identify classical public-key cryptography threatened by Shor's algorithm, and migrate the application toward NIST-standardized post-quantum cryptography (PQC).
+This laboratory gives students hands-on experience identifying and remediating cryptography that is vulnerable to a future cryptographically relevant quantum computer.
 
-## Start here
+The lab uses a deliberately vulnerable Python/Flask application and an optional TLS certificate challenge.
 
-**Students should read [`GETTING_STARTED.md`](GETTING_STARTED.md) before beginning the lab.**
+## Start Here
 
-The recommended workflow uses Docker so that students do not need to install Python, OpenSSL, or `liboqs` on their host machine.
+**Students:** Read [`GETTING_STARTED.md`](GETTING_STARTED.md) before doing anything else.
 
-### Fast start
+The recommended environment is **Docker Desktop**. Students do not need to install Python, OpenSSL, liboqs, or pytest on the host computer.
 
-Windows:
+### Quick start — Windows
 
-```text
-START-LAB.bat
-```
+1. Install and open Docker Desktop.
+2. Download or clone this repository.
+3. Double-click **`START-LAB.bat`**.
+4. Open Docker Desktop → **Containers**.
+5. Find the **PQC Migration Lab** application.
+6. Confirm the `app` container is running.
+7. Select the published port to open the lab in a browser.
+8. Go to **http://127.0.0.1:5000** if the browser does not open automatically.
 
-macOS/Linux:
+After the initial launch, students can use Docker Desktop's GUI to start, stop, restart, inspect, view logs, and open the application's published port. Docker Desktop supports management of Compose applications directly from the Containers view. citeturn2search6
 
-```bash
-./start-lab.sh
-```
+## Lab Tracks
 
-Or:
+### Track A — Application Cryptography
 
-```bash
-docker compose up --build
-```
+Identify and remediate classical public-key cryptography in the Python application using:
 
-Then open:
+- **ML-KEM-768** for post-quantum key establishment
+- **ML-DSA-65** for post-quantum digital signatures
+- AES-256-GCM for symmetric authenticated encryption
 
-**http://127.0.0.1:5000**
+### Track B — TLS / Certificate Challenge
 
-## Learning objectives
+Inspect a deliberately vulnerable RSA certificate and investigate the practical challenges involved in migrating a web service toward post-quantum TLS/PKI.
 
-By the end of the lab, students should be able to:
+## Learning Objectives
 
-1. Identify RSA-based public-key cryptography in a Python application.
-2. Explain why RSA and elliptic-curve public-key cryptography are threatened by a sufficiently capable quantum computer.
-3. Distinguish key establishment from digital signatures.
-4. Use ML-KEM-768 for post-quantum key establishment.
-5. Use ML-DSA-65 for post-quantum digital signatures.
-6. Explain why a KEM normally establishes a symmetric key rather than directly encrypting application data.
-7. Validate a cryptographic migration with automated tests.
-8. Discuss practical PQC migration issues such as cryptographic agility, certificate infrastructure, interoperability, and hybrid deployment.
+By completing the lab, students should be able to:
 
-## Lab paths
-
-### Required: Application Crypto
-
-Students remediate RSA-2048 in the Flask application using ML-KEM-768 and ML-DSA-65.
-
-### Optional advanced challenge: Web/TLS Certificate
-
-Students inspect an RSA-2048 TLS certificate used by a local Flask server, identify the public-key/signature dependency, and research or implement a PQC-capable TLS migration using the Open Quantum Safe provider ecosystem. The certificate challenge is intentionally separated from the required application exercise because TLS/PQC interoperability depends on the OpenSSL/provider/client versions available on the student's machine.
+1. Identify classical cryptographic algorithms in a software application.
+2. Explain how Shor's algorithm threatens RSA and elliptic-curve public-key cryptography.
+3. Distinguish key establishment, digital signatures, and symmetric encryption.
+4. Implement a basic migration from RSA-based cryptography to ML-KEM and ML-DSA.
+5. Use automated tests to validate a cryptographic migration.
+6. Explain why PQC migration involves more than replacing a single algorithm.
 
 ## Safety
 
-Run everything locally. Do not expose the intentionally vulnerable application to the public Internet.
+This lab is intentionally vulnerable. It is designed to run locally and should not be exposed to the public Internet.
 
-## Testing
+## References
 
-Run the test suite in a second terminal:
-
-```bash
-docker compose run --rm test
-```
-
-The baseline tests should pass while migration tests are expected to fail until students complete the exercise.
-
-## Repository layout
-
-```text
-pqc-lab/
-├── GETTING_STARTED.md
-├── START-LAB.bat
-├── start-lab.sh
-├── STOP-LAB.bat
-├── stop-lab.sh
-├── RESET-LAB.bat
-├── reset-lab.sh
-├── app/
-│   ├── app.py
-│   ├── crypto.py              # student migration target
-│   ├── vulnerable_crypto.py   # intentionally vulnerable baseline
-│   └── templates/index.html
-├── tests/
-│   ├── test_vulnerable.py
-│   └── test_pqc_migration.py
-├── certificate_challenge/
-│   ├── README.md
-│   ├── generate_rsa_cert.sh
-│   ├── server.py
-│   └── inspect_certificate.sh
-├── instructor_solution/
-│   ├── crypto_solution.py
-│   └── SOLUTION.md
-├── docs/
-│   ├── STUDENT_LAB.md
-│   ├── GRADING_RUBRIC.md
-│   ├── INSTRUCTOR_SETUP.md
-│   └── REFERENCES.md
-├── Dockerfile
-├── docker-compose.yml
-├── requirements.txt
-└── .gitignore
-```
-
-## Instructor note
-
-For the public GitHub repository, keep `instructor_solution/` in a private instructor repository or remove it from the student-facing repository. The student repository should contain the vulnerable starter application, tests, instructions, and certificate challenge, but not the reference implementation.
+See [`docs/REFERENCES.md`](docs/REFERENCES.md) for standards and project references.

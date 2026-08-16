@@ -1,32 +1,45 @@
 # Getting Started — PQC Migration Lab
 
-Welcome to the PQC Migration Lab. This guide gets the lab running on your computer before you begin the student exercises.
+Welcome to the PQC Migration Lab. This guide is designed for students using **Docker Desktop**. You do not need to install Python, OpenSSL, liboqs, or pytest on your computer.
+
+> **Important:** The application intentionally contains vulnerable cryptography. Run it only on your own computer. Do not expose the lab to the public Internet.
 
 ## What you need
 
-### Required
+- Windows 10/11, macOS, or Linux
+- Docker Desktop
+- Internet access for the first build
+- A code editor such as VS Code, PyCharm, or another editor
+- The course GitHub repository
 
-- A laptop or desktop running Windows 10/11, macOS, or Linux
-- Internet access for the first Docker build
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) on Windows or macOS, or Docker Engine + Docker Compose on Linux
-- Git, if you are cloning the repository
+[Install Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
-You do **not** need to install Python, OpenSSL, or `liboqs` on your host computer when using the recommended Docker workflow.
+Docker Desktop includes Docker Engine, Docker CLI, and Docker Compose. Current Docker documentation recommends Docker Desktop as the easiest way to obtain Compose. citeturn0search10
 
-> **Important:** The lab contains intentionally vulnerable cryptographic code. Run it locally and do not expose it to the public Internet.
+## 1. Download the lab
 
-## 1. Get the lab
+Clone or download the course repository. You should have a folder containing files similar to:
 
-Clone the course repository:
-
-```bash
-git clone <YOUR-COURSE-REPOSITORY-URL>
-cd pqc-lab
+```text
+pqc-migration-lab/
+├── app/
+├── tests/
+├── certificate_challenge/
+├── docs/
+├── Dockerfile
+├── docker-compose.yml
+└── START-LAB.bat
 ```
 
-If your instructor provided a ZIP file instead, extract it and open a terminal in the extracted `pqc-lab` folder.
+You may use GitHub's **Code → Download ZIP** option if you do not use Git.
 
-## 2. Start the lab
+## 2. Start Docker Desktop
+
+Open **Docker Desktop** and wait until it reports that Docker is running.
+
+You do not need to open a terminal for the normal lab workflow.
+
+## 3. Start the lab
 
 ### Windows
 
@@ -36,200 +49,191 @@ Double-click:
 START-LAB.bat
 ```
 
-or run:
-
-```bat
-start-lab.bat
-```
+This is the only setup command you need to run. The script starts the Compose application using the Docker software already included with Docker Desktop. You will see a small command window while Docker builds the lab the first time.
 
 ### macOS / Linux
 
-Run:
+Use the included `start-lab.sh` script from a terminal, or ask your instructor for the course's preferred macOS/Linux launcher.
 
-```bash
-./start-lab.sh
+> **Why is a small command window used?** Docker Desktop provides the graphical interface for managing containers and Compose applications, but Docker's current Compose workflow still uses the Compose command to create/start a Compose application. Once the lab is running, you can manage it entirely from Docker Desktop. citeturn0search5turn0search1
+
+## 4. Use Docker Desktop to manage the lab
+
+Open Docker Desktop and select **Containers**.
+
+You should see a Compose application for the PQC lab. Docker Desktop groups Compose applications and provides GUI controls for starting, stopping, restarting, viewing logs, inspecting containers, and opening published application ports. citeturn2search6
+
+You should see an application similar to:
+
+```text
+PQC Migration Lab
+└── app
+    ● Running
 ```
 
-or use Docker Compose directly:
+If you expand the application, you can see the lab container.
 
-```bash
-docker compose up --build
-```
+### Start
 
-The first build may take several minutes because the container installs and builds the native PQC dependencies.
+Select the lab and choose **Start** if it is stopped.
 
-## 3. Open the application
+### Stop
 
-Once the terminal shows that Flask is running, open:
+Select the lab and choose **Stop**.
+
+### Restart
+
+Use **Restart** after you make a change that requires the container to restart.
+
+### Logs
+
+Select the application/container and open **Logs** if you need to see what the Flask application is doing.
+
+### Open the application
+
+Docker Desktop displays the published port for the container. Select the port link to open the application in your browser. Docker documents this workflow in the Containers view. citeturn2search6turn0search12
+
+The expected address is:
 
 **http://127.0.0.1:5000**
 
-The application should display the PQC Migration Lab landing page.
+## 5. Verify the application
 
-Keep the terminal running while you use the application.
+The browser should display the **PQC Migration Lab** landing page.
 
-## 4. Verify the lab is working
+If the page opens, your environment is ready.
 
-Open a second terminal in the `pqc-lab` directory and run:
+## 6. Begin the lab
 
-```bash
-docker compose run --rm test
-```
-
-The baseline tests should pass, while the migration tests are expected to fail until you complete the student exercise.
-
-You may see output similar to:
-
-```text
-2 passed, 2 failed
-```
-
-That is expected at the beginning of the lab.
-
-## 5. Your first task
-
-Before changing anything, inspect the application source code.
-
-Start with:
+Before changing any code, inspect:
 
 ```text
 app/app.py
 app/vulnerable_crypto.py
 app/crypto.py
+tests/
 ```
 
-Do **not** immediately implement the TODOs in `app/crypto.py`. The first part of the lab asks you to identify and explain the vulnerable cryptography before performing the migration.
+Do not immediately fill in the TODOs in `app/crypto.py`. The first exercise is to identify the existing cryptography and explain why it is vulnerable in a future quantum threat model.
 
-## 6. Running tests while you work
+## 7. Running the automated tests
 
-Run the full test suite:
-
-```bash
-docker compose run --rm test
-```
-
-Or run only the migration tests:
-
-```bash
-docker compose run --rm test pytest -q tests/test_pqc_migration.py
-```
-
-The tests are your feedback mechanism. Your goal is to make the migration tests pass without weakening the security requirements.
-
-## 7. Stop the lab
-
-When you are finished for the day:
-
-```bash
-docker compose down
-```
-
-Your source-code changes remain on your computer.
-
-## 8. Reset to the original lab state
-
-If you want to start the coding portion over, use:
+The lab includes automated tests so you can check your work.
 
 ### Windows
 
-```bat
-reset-lab.bat
+Double-click:
+
+```text
+RUN-TESTS.bat
 ```
 
 ### macOS / Linux
 
-```bash
-./reset-lab.sh
+Use:
+
+```text
+run-tests.sh
 ```
 
-The reset scripts restore the committed starter versions of the application files. **Any changes you made to those files will be discarded.** Commit or copy your work first if you want to keep it.
+The tests run inside the Docker environment, so you do not need to install pytest or the PQC libraries on your computer.
+
+At the beginning of the lab, some migration tests are expected to fail. That is intentional.
+
+Your goal is to make the migration tests pass without weakening the security requirements.
+
+## 8. Editing your code
+
+Edit the files in the repository with your preferred editor. Your source files remain on your computer outside the container.
+
+When the lab uses a bind mount for source code, your edits are immediately visible to the running application. If you make a change that requires a restart, use **Restart** in Docker Desktop.
+
+## 9. Stop the lab
+
+When you are finished, open Docker Desktop → **Containers**, select the PQC lab, and choose **Stop**.
+
+You do not need to run a Docker command.
+
+## 10. Reset the lab
+
+If you need to return to the original vulnerable starter code, use the provided reset script:
+
+```text
+RESET-LAB.bat
+```
+
+**Warning:** Resetting discards changes to the files restored by the script. Save or copy your work first if you want to keep it.
 
 ## Common problems
 
-### Docker command not found
+### Docker Desktop is not running
 
-Install Docker Desktop and restart your terminal. On Windows, make sure Docker Desktop is running.
+Open Docker Desktop and wait until Docker is ready. Then run `START-LAB.bat` again.
 
-### Port 5000 is already in use
+### The application does not open
 
-Another program is using port 5000. Stop that program and restart the lab, or ask your instructor for the course-approved port configuration.
+In Docker Desktop → **Containers**, verify that the PQC lab container is running. Open **Logs** and look for an error message.
 
-### The Docker build fails while installing `liboqs`
-
-Try rebuilding without the Docker cache:
-
-```bash
-docker compose build --no-cache
-```
-
-Then:
-
-```bash
-docker compose up
-```
-
-### The browser says it cannot connect
-
-Make sure the container is still running and that the terminal shows Flask listening on port 5000. Then visit:
+Then try:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-### Windows script will not run
+### Port 5000 is already in use
 
-Use Command Prompt or PowerShell from the repository directory and run:
+Another application may already be using port 5000. Ask your instructor before changing the lab's port configuration so that everyone in the class uses the same setup.
 
-```bat
-start-lab.bat
-```
+### The first build takes a long time
 
-If Docker Desktop is not running, start it first.
+This is normal. The lab image builds native PQC dependencies the first time. Subsequent starts should be faster because Docker can reuse the build cache.
 
-## The workflow in one picture
+### Docker Desktop shows the container but it immediately stops
+
+Open the container's **Logs** view in Docker Desktop and provide the error message to your instructor.
+
+## The normal student workflow
 
 ```text
-             COURSE GITHUB REPOSITORY
-                       |
-                       v
-                 Clone / Download
-                       |
-                       v
-              +-------------------+
-              |   Docker Desktop  |
-              +---------+---------+
-                        |
-                        v
-              +-------------------+
-              |   PQC Lab         |
-              |                   |
-              | Python + Flask    |
-              | liboqs            |
-              | OpenSSL           |
-              | pytest             |
-              +---------+---------+
-                        |
-                        v
-                 localhost:5000
-                        |
-                        v
-                 Complete Lab
-                        |
-                        v
-                 Run Test Suite
-                        |
-                        v
-                 Submit Results
+        Course GitHub Repository
+                  │
+                  ▼
+          Download / Clone Lab
+                  │
+                  ▼
+            Docker Desktop
+                  │
+                  ▼
+          START-LAB.bat (once)
+                  │
+                  ▼
+          Containers → PQC Lab
+                  │
+          ┌───────┴────────┐
+          ▼                ▼
+       Start/Stop       Logs/Port
+          │                │
+          └───────┬────────┘
+                  ▼
+           http://127.0.0.1:5000
+                  │
+                  ▼
+             Complete Lab
+                  │
+                  ▼
+             Run Tests
 ```
 
-## Need help?
+### What you should NOT need to install
 
-When asking for help, include:
+| Software | Install on your computer? |
+|---|---|
+| Python | No |
+| Flask | No |
+| OpenSSL | No |
+| liboqs | No |
+| pytest | No |
+| Docker Engine | No — included with Docker Desktop |
+| Docker Compose | No — included with Docker Desktop |
 
-1. Your operating system
-2. Whether you are using Docker Desktop
-3. The exact command you ran
-4. The complete error message
-5. Whether the application or test container was running
-
-Do not post passwords, private keys, or other secrets in course discussion boards.
+The lab container supplies the software required for the exercises.
