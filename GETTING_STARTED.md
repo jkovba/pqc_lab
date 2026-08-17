@@ -53,6 +53,9 @@ This is the only setup command you need to run. The script starts the Compose ap
 
 ### macOS / Linux
 
+Grant execution rights to the file 'start-lab.sh' by running:
+chmod +x start-lab.sh
+
 Use the included `start-lab.sh` script from a terminal, or ask your instructor for the course's preferred macOS/Linux launcher.
 
 > **Why is a small command window used?** Docker Desktop provides the graphical interface for managing containers and Compose applications, but Docker's current Compose workflow still uses the Compose command to create/start a Compose application. Once the lab is running, you can manage it entirely from Docker Desktop. citeturn0search5turn0search1
