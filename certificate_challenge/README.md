@@ -18,6 +18,8 @@ On Windows, use the equivalent OpenSSL commands shown in the script.
 
 ## Step 2 — Run the HTTPS server
 
+In this step, you will use the certificate you generated in Step 1 as part of an actual HTTPS connection. This demonstrates how the certificate is presented by a server and used for server authentication during TLS.
+
 ```bash
 python server.py
 ```
