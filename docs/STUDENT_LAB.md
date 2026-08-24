@@ -1,5 +1,10 @@
 # Student Lab: Quantum-Safe the Application
 
+## Before You Begin
+
+Complete the steps in GETTING_STARTED.md first. Once the application is running, return here and completes parts 1-5 in order. 
+
+
 ## Scenario
 
 You are a security engineer supporting a Python web application. A security review has found that the application relies on RSA-2048 for public-key cryptography.

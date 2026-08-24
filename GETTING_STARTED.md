@@ -256,3 +256,10 @@ Open the container's **Logs** view in Docker Desktop and provide the error messa
 | Docker Compose | No — included with Docker Desktop |
 
 The lab container supplies the software required for the exercises.
+
+### Setup Complete
+
+Once the application is running and you can open http://127.0.0.1:5000/ in your browser, the setup is complete. 
+
+Continue with docs/STUDENT_LAB.md and follow the assignment instructions beginning with Part 1. You should not need to return to this guide unless you need to troubleshoot your Docker setup.
+
