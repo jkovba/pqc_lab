@@ -14,7 +14,7 @@ Welcome to the PQC Migration Lab. This guide is designed for students using **Do
 
 [Install Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
-Docker Desktop includes Docker Engine, Docker CLI, and Docker Compose. Current Docker documentation recommends Docker Desktop as the easiest way to obtain Compose. citeturn0search10
+Docker Desktop includes Docker Engine, Docker CLI, and Docker Compose. Current Docker documentation recommends Docker Desktop as the easiest way to obtain Compose. 
 
 ## 1. Download the lab
 
@@ -58,13 +58,13 @@ chmod +x start-lab.sh
 
 Use the included `start-lab.sh` script from a terminal, or ask your instructor for the course's preferred macOS/Linux launcher.
 
-> **Why is a small command window used?** Docker Desktop provides the graphical interface for managing containers and Compose applications, but Docker's current Compose workflow still uses the Compose command to create/start a Compose application. Once the lab is running, you can manage it entirely from Docker Desktop. citeturn0search5turn0search1
+> **Why is a small command window used?** Docker Desktop provides the graphical interface for managing containers and Compose applications, but Docker's current Compose workflow still uses the Compose command to create/start a Compose application. Once the lab is running, you can manage it entirely from Docker Desktop. 
 
 ## 4. Use Docker Desktop to manage the lab
 
 Open Docker Desktop and select **Containers**.
 
-You should see a Compose application for the PQC lab. Docker Desktop groups Compose applications and provides GUI controls for starting, stopping, restarting, viewing logs, inspecting containers, and opening published application ports. citeturn2search6
+You should see a Compose application for the PQC lab. Docker Desktop groups Compose applications and provides GUI controls for starting, stopping, restarting, viewing logs, inspecting containers, and opening published application ports. 
 
 You should see an application similar to:
 
@@ -94,7 +94,7 @@ Select the application/container and open **Logs** if you need to see what the F
 
 ### Open the application
 
-Docker Desktop displays the published port for the container. Select the port link to open the application in your browser. Docker documents this workflow in the Containers view. citeturn2search6turn0search12
+Docker Desktop displays the published port for the container. Select the port link to open the application in your browser. Docker documents this workflow in the Containers view. 
 
 The expected address is:
 
@@ -149,7 +149,17 @@ Your goal is to make the migration tests pass without weakening the security req
 
 Edit the files in the repository with your preferred editor. Your source files remain on your computer outside the container.
 
-When the lab uses a bind mount for source code, your edits are immediately visible to the running application. If you make a change that requires a restart, use **Restart** in Docker Desktop.
+If you have made changes to the source code, you'll need to rebuild and restart the application before your changes are incorporated into the container. 
+
+To rebuild and restart the application:
+- Windows: 
+```text
+START-LAB.bat
+```
+- macOS/Linux: 
+```text
+start-lab.sh
+```
 
 ## 9. Stop the lab
 
@@ -161,8 +171,14 @@ You do not need to run a Docker command.
 
 If you need to return to the original vulnerable starter code, use the provided reset script:
 
+Windows:
 ```text
 RESET-LAB.bat
+```
+
+macOS / Linux:
+```text
+reset-lab.sh
 ```
 
 **Warning:** Resetting discards changes to the files restored by the script. Save or copy your work first if you want to keep it.

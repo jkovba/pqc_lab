@@ -4,7 +4,7 @@ This repository intentionally uses Docker Desktop as the student-facing manageme
 
 ## Important implementation detail
 
-Docker Desktop provides a GUI for managing containers and Compose applications, including start/stop/restart, logs, inspection, and opening published ports. Current Docker documentation still describes the creation/start of a Compose application through Docker Compose. Therefore, the lab uses a one-click launcher (`START-LAB.bat`) for the initial bootstrap rather than asking students to type Docker commands. Once the stack exists, students can manage it from Docker Desktop. citeturn0search5turn2search6
+Docker Desktop provides a GUI for managing containers and Compose applications, including start/stop/restart, logs, inspection, and opening published ports. Current Docker documentation still describes the creation/start of a Compose application through Docker Compose. Therefore, the lab uses a one-click launcher (`START-LAB.bat`) for the initial bootstrap rather than asking students to type Docker commands. Once the stack exists, students can manage it from Docker Desktop. 
 
 ## Student-facing workflow
 
@@ -19,7 +19,7 @@ Docker Desktop provides a GUI for managing containers and Compose applications, 
 
 ## Why not tell students to install Docker Compose separately?
 
-They should not. Docker Desktop includes Docker Compose. Docker's installation documentation identifies Docker Desktop as the recommended installation path for Compose. citeturn0search10
+They should not. Docker Desktop includes Docker Compose. Docker's installation documentation identifies Docker Desktop as the recommended installation path for Compose. 
 
 ## Why not require students to use the Docker CLI?
 

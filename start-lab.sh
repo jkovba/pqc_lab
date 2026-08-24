@@ -12,4 +12,4 @@ echo "Building and starting the lab..."
 echo "The first build may take several minutes."
 echo
 
-docker compose up --build
+docker compose up --build -d
